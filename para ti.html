@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para mi amor 💕</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      z-index: 1000;
+    }
+    .navbar h2 { font-size: 1.4em; }
+    .burger { font-size: 1.8em; cursor: pointer; }
+    .menu {
+      display: none;
+      flex-direction: column;
+      background: rgba(0,0,0,0.8);
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .menu a {
+      color: #fff;
+      padding: 12px 20px;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    .menu a:hover { background: rgba(255,255,255,0.2); }
+
+    /* TITULO */
+    h1 { margin-top: 90px; font-size: 2.5em; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); }
+
+    /* CARD MENSAJE */
+    .card {
+      background: rgba(255,255,255,0.95);
+      color: #333;
+      margin: 20px auto;
+      padding: 25px;
+      border-radius: 25px;
+      max-width: 600px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    button {
+      margin-top: 20px;
+      background: #ff4d88;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      font-size: 1.1em;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    button:hover { background: #e63971; transform: scale(1.05); }
+    .message {
+      margin-top: 20px;
+      padding: 15px;
+      background: #ffe0ec;
+      border-radius: 15px;
+      font-weight: bold;
+      color: #d6336c;
+      display: none;
+      font-size: 1.2em;
+    }
+
+    /* CARRUSEL */
+    .carousel-container {
+      position: relative;
+      max-width: 500px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .carousel { display: flex; transition: transform 0.6s ease-in-out; }
+    .carousel img { width: 100%; flex-shrink: 0; border-radius: 20px; }
+
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      font-size: 2em;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      border-radius: 50%;
+      z-index: 10;
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    /* CORAZONES */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 22px;
+      color: rgba(255,255,255,0.85);
+      animation: floatUp 6s linear infinite;
+      z-index: 0;
+    }
+
+    /* ANIMACIONES */
+    @keyframes floatUp { from {transform: translateY(0);} to {transform: translateY(-100vh);} }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <h2>💖 Mi Amor</h2>
+    <span class="burger" onclick="toggleMenu()">☰</span>
+    <div class="menu" id="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#mensajes">Mensajes</a>
+      <a href="#fotos">Fotos</a>
+    </div>
+  </div>
+
+  <!-- TITULO -->
+  <h1 id="inicio">💕 Para ti 💕</h1>
+
+  <!-- MENSAJE SORPRESA -->
+  <div class="card" id="mensajes">
+    <p>Un rinconcito digital para recordarte cuánto te amo 💖</p>
+    <button onclick="mostrarMensaje()">💌 Mensaje sorpresa</button>
+    <div id="mensaje" class="message"></div>
+  </div>
+
+  <!-- CARRUSEL -->
+  <div class="carousel-container" id="fotos">
+    <div class="carousel" id="carousel">
+      <!-- REFERENCIA A IMÁGENES LOCALES -->
+      <img src="foto1.jpg" alt="Foto 1">
+      <img src="foto2.jpg" alt="Foto 2">
+      <img src="foto3.jpg" alt="Foto 3">
+      <img src="foto4.jpg" alt="Foto 4">
+    </div>
+    <button class="prev" onclick="cambiarSlide(-1)">❮</button>
+    <button class="next" onclick="cambiarSlide(1)">❯</button>
+  </div>
+
+  <script>
+    // MENSAJES
+    const mensajes = [
+      "Eres lo mejor que me ha pasado 💕",
+      "Gracias por hacer mis días más felices 🌸",
+      "Cada momento contigo es un regalo ✨",
+      "Te amo más de lo que las palabras pueden decir 💖"
+    ];
+    function mostrarMensaje() {
+      const mensajeDiv = document.getElementById("mensaje");
+      const random = mensajes[Math.floor(Math.random() * mensajes.length)];
+      mensajeDiv.textContent = random;
+      mensajeDiv.style.display = "block";
+    }
+
+    // BURGER MENU
+    function toggleMenu() {
+      const menu = document.getElementById("menu");
+      menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+    }
+
+    // CARRUSEL
+    let slideIndex = 0;
+    const carousel = document.getElementById("carousel");
+    const slides = carousel.querySelectorAll("img");
+    const totalSlides = slides.length;
+
+    function cambiarSlide(n) {
+      slideIndex = (slideIndex + n + totalSlides) % totalSlides;
+      carousel.style.transform = `translateX(${-slideIndex * 100}%)`;
+    }
+
+    // AUTOPLAY
+    setInterval(() => cambiarSlide(1), 3000);
+
+    // CORAZONES
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      heart.innerText = "❤️";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 800);
+  </script>
+</body>
+</html>
+
